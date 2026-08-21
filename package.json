@@ -1,0 +1,24 @@
+{
+  "name": "advance",
+  "version": "1.0.0",
+  "description": "",
+  "main": "filter.js",
+  "scripts": {
+    "start": "nodemon server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chanduSingh-byte/Advance.js.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/chanduSingh-byte/Advance.js/issues"
+  },
+  "homepage": "https://github.com/chanduSingh-byte/Advance.js#readme",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
