@@ -18,4 +18,4 @@ function test() {
 
 test();
 
-console.log(age); // ❌ ReferenceError
+// console.log(age); // ❌ ReferenceError
