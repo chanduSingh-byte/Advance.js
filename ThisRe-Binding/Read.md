@@ -423,6 +423,30 @@ console.log(obj.arrow()); // Q7: ?
 6. `Asha` : normal method, `this = obj`
 7. `undefined` : arrow function bahar ka `this` leta hai, `obj` nahi
 
-------------------------------------------------------------------------------------------
+---
+
                                        Short Notes
-------------------------------------------------------------------------------------------
+
+---
+
+user.show()
+→ this = user
+
+Normal function
+→ this depends on CALL
+
+Arrow function
+→ no own this
+→ takes outer this
+
+call()
+→ this set + run now
+
+apply()
+→ this set + run now + array arguments
+
+bind()
+→ this set + new function + run later
+
+Re-binding
+→ same function ka this dobara change karna
