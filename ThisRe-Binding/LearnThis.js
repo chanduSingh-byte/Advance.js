@@ -18,12 +18,41 @@
 // user1.greet(); // Mera naam Asha
 // user2.greet(); // Mera naam Ravi
 
-const user3 = {
+// const user3 = {
+//   name: "Asha",
+//   greet() {
+//     console.log("Mera naam " + this.name);
+//   },
+// };
+
+// const baharKaFunction = user3.greet; // sirf function nikala, object nahi
+// baharKaFunction(); // Mera naam undefined
+
+// const user = {
+//   name: "Asha",
+//   outer() {
+//     console.log(this.name); // Asha (called as user.outer())
+
+//     function inner() {
+//       console.log(this.name); // undefined (standalone call)
+//     }
+//     inner();
+//   },
+// };
+
+// user.outer();
+
+
+
+
+const user = {
   name: "Asha",
-  greet() {
-    console.log("Mera naam " + this.name);
+  outer() {
+    function a() { console.log(this.name); }       // undefined
+    const b = () => { console.log(this.name); };   // Asha
+    a();
+    b();
   },
 };
 
-const baharKaFunction = user3.greet; // sirf function nikala, object nahi
-baharKaFunction(); // Mera naam undefined
+user.outer();
