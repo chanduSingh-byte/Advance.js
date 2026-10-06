@@ -156,6 +156,7 @@ A structured roadmap to learn **Advanced JavaScript** from fundamentals to advan
 * `Object.assign()`
 * `Object.freeze()`
 * `Object.seal()`
+* new in object (Constructor function )
 
 ### 17. Map & Set
 
