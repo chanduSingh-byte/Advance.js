@@ -423,6 +423,148 @@ console.log(obj.arrow()); // Q7: ?
 6. `Asha` : normal method, `this = obj`
 7. `undefined` : arrow function bahar ka `this` leta hai, `obj` nahi
 
+--------------------------------------------------
+# JavaScript `this` — Normal vs Arrow Function
+
+## 1. What is `this`?
+
+* `this` refers to the current execution context/object.
+* **Normal function:** `this` depends on **how the function is called**.
+* **Arrow function:** `this` comes from the **surrounding lexical scope**.
+
+---
+
+## 2. Normal Function
+
+* Has its **own `this`**.
+* `this` is determined by the **call site**.
+* `object.method()` → `this = object`.
+
+```js
+const user = {
+  name: "Chandan",
+
+  greet() {
+    console.log(this.name);
+  }
+};
+
+user.greet(); // Chandan
+```
+
+### `setTimeout()` — Normal Function
+
+```js
+const timer = {
+  seconds: 5,
+
+  start() {
+    setTimeout(function () {
+      console.log(this.seconds);
+    }, 1000);
+  }
+};
+
+timer.start(); // undefined
+```
+
+**Why?**
+The normal callback is called separately, so it does not retain `this` from `start()`.
+
+---
+
+## 3. Arrow Function
+
+* Has **no own `this`**.
+* Inherits `this` from the **surrounding scope**.
+* `call()`, `apply()`, and `bind()` cannot change its `this`.
+
+### `setTimeout()` — Arrow Function
+
+```js
+const timer = {
+  seconds: 5,
+
+  start() {
+    setTimeout(() => {
+      console.log(this.seconds);
+    }, 1000);
+  }
+};
+
+timer.start(); // 5
+```
+
+**Why?**
+
+```text
+timer.start()
+     ↓
+this = timer
+     ↓
+Arrow callback
+     ↓
+inherits this from start()
+     ↓
+this.seconds = 5
+```
+
+---
+
+## 4. Normal vs Arrow
+
+| Normal Function                     | Arrow Function         |
+| ----------------------------------- | ---------------------- |
+| Has own `this`                      | No own `this`          |
+| `this` depends on call              | Inherits outer `this`  |
+| Can lose `this` in callbacks        | Preserves outer `this` |
+| `call/apply/bind` can change `this` | Cannot change `this`   |
+| Good for object methods             | Good for callbacks     |
+
+---
+
+## 5. Best Interview Example
+
+```js
+const user = {
+  name: "Chandan",
+
+  normal() {
+    console.log("Normal:", this.name);
+  },
+
+  arrow: () => {
+    console.log("Arrow:", this.name);
+  }
+};
+
+user.normal(); // Normal: Chandan
+user.arrow();  // Arrow: undefined
+```
+
+**Reason:**
+
+```text
+Normal → user.normal() → this = user
+
+Arrow  → no own this → takes outer this
+```
+
+---
+
+## ⭐ Interview Answer 
+
+> **A normal function has its own `this`, and its value is determined by how the function is called. An arrow function does not have its own `this`; it inherits `this` from the surrounding lexical scope.**
+
+### Easy Rule
+
+```text
+Normal Function → HOW it is called
+Arrow Function  → WHERE it is written
+```
+-------------------------------------------------------------
+
+
 ---
 
                                        Short Notes
