@@ -13,7 +13,7 @@ Because it only has **one Call Stack**, it can only execute one line of code at 
 |                                                                       |
 |   +-----------------------------------+    +----------------------+   |
 |   |         JAVASCRIPT ENGINE         |    |       WEB APIs       |   |
-|   |                                   |    |  (C++ Browser Threads)|  |
+|   |                                   |    |q(C++ Browser Threads)|   |
 |   |  +--------------+  +-----------+  |    |                      |   |
 |   |  | Memory Heap  |  | Call Stack|  |--->| - setTimeout / Timer |   |
 |   |  |              |  |           |  |    | - fetch (Network)    |   |
@@ -37,4 +37,14 @@ Because it only has **one Call Stack**, it can only execute one line of code at 
 |   |                                                               |   |
 |   +---------------------------------------------------------------+   |
 +-----------------------------------------------------------------------+
+
+
+🧩 1. Memory Heap (Added Component)
+
+What is it in simple words?
+
+The Memory Heap is like a giant storage warehouse. Whenever you create variables, objects, or functions (let user = { name: "Aman" }), JavaScript stores them here in an unstructured way.
+
+
+
 ```
