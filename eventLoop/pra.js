@@ -115,10 +115,10 @@ const interval = setInterval(() => {
 
 // Uncomment in browser to test
 
-fetch("https://jsonplaceholder.typicode.com/users/1")
-    .then(response => response.json())
-    .then(data => console.log("Fetch:", data.name))
-    .catch(error => console.log(error));
+// fetch("https://jsonplaceholder.typicode.com/users/1")
+//     .then(response => response.json())
+//     .then(data => console.log("Fetch:", data.name))
+//     .catch(error => console.log(error));
 
 
 
