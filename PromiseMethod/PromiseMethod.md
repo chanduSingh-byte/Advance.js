@@ -682,3 +682,22 @@ Try to solve these without looking at the answers.
 
 **Recommended learning order:** `Promise.all()` → `Promise.allSettled()`
 → `Promise.race()` → `Promise.any()`.
+
+
+
+** Notes **
+
+# Passing Function References in `.then()`
+
+When you write `.then(checkResponse)`, you are passing the **function reference** (not calling it). Once `fetch()` resolves, `.then()` automatically invokes `checkResponse` and passes the resolved `response` as its first argument.
+
+## Long vs. Short Syntax
+
+Both lines do the exact same thing:
+
+```javascript
+// Long version (explicit arrow function)
+fetch(url).then((response) => checkResponse(response));
+
+// Short version (function reference)
+fetch(url).then(checkResponse);
