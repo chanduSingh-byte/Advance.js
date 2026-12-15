@@ -685,7 +685,7 @@ Try to solve these without looking at the answers.
 
 
 
-** Notes **
+# ** Notes **
 
 # Passing Function References in `.then()`
 
