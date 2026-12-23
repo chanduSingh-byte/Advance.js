@@ -6,9 +6,7 @@ class Student {
     }
 
     checkResult = async () => {
-
         try {
-
             const result = await new Promise((resolve, reject) => {
 
                 if (this.marks >= 40) {
