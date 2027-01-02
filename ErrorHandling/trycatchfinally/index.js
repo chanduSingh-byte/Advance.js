@@ -8,7 +8,7 @@ async function load_Profile() {
       throw new Error("Server error: " + response.status);
     }
     const user = await response.json();
-    console.log("Welcome,", user.name);
+    console.log("Welcome,", user.email);
   } catch (error) {
     console.log("Could not load profile:", error.message);
   } finally {
